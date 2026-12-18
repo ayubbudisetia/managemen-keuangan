@@ -1,10 +1,14 @@
 {
   "templateVersion": "1.0.0",
+  "logSpreadsheetId": "1EsH27w43YF4Fvdr9djuCI8rdE3Tg3jZ0sUqqKFi-1Nw",
+  "driveRootFolderId": "1wA_amE1FESnriQdOSKduwlh4X0auvWEB",
+  "driveParentFolderId": "1AO_DIdb2D5nm7N5mrG5bmcV1SJWluLsZ",
+  "driveArchiveFolderId": "1C323X6j2WA8nwxsmRxHDmn6jh7uzDppq",
   "targets": [
     {
       "name": "uji-managemen-keuangan",
       "env": "test",
-      "spreadsheetId": "AKAN_DIISI_SAAT_FILE_UJI_DIBUAT",
+      "spreadsheetId": "1iS0sKUeIcJiGS1ppzw2LdGjqeAI4ESLddtfDWmkfdKA",
       "scriptId": "ISI_SCRIPT_ID_BOUND_FILE_UJI",
       "notes": "File uji dengan 7 transaksi contoh; selalu deploy ke target ini lebih dulu."
     },

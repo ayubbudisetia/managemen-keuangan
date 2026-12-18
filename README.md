@@ -2,6 +2,15 @@
 
 Template pembukuan berpasangan (debit–kredit) untuk satu entitas (PT atau Yayasan) dan satu tahun buku sesuai standar laporan keuangan Indonesia (SAK / ISAK 335).
 
+## Daftar Resource Terkait
+
+- **Spreadsheet Template Utama**: `16kR20RSdlQcJFU-a3G9EOGbXJg7ul6r3eF4NRFXoczw` ([Buka Sheet](https://docs.google.com/spreadsheets/d/16kR20RSdlQcJFU-a3G9EOGbXJg7ul6r3eF4NRFXoczw/edit))
+- **Spreadsheet Uji (7 Transaksi)**: `1iS0sKUeIcJiGS1ppzw2LdGjqeAI4ESLddtfDWmkfdKA` ([Buka Sheet Uji](https://docs.google.com/spreadsheets/d/1iS0sKUeIcJiGS1ppzw2LdGjqeAI4ESLddtfDWmkfdKA/edit))
+- **Spreadsheet Log Perubahan & Error**: `1EsH27w43YF4Fvdr9djuCI8rdE3Tg3jZ0sUqqKFi-1Nw` ([Buka Log](https://docs.google.com/spreadsheets/d/1EsH27w43YF4Fvdr9djuCI8rdE3Tg3jZ0sUqqKFi-1Nw/edit))
+- **Folder Drive Induk (`Managemen Keuangan`)**: `1wA_amE1FESnriQdOSKduwlh4X0auvWEB`
+  - **Folder Lampiran TRX**: `1AO_DIdb2D5nm7N5mrG5bmcV1SJWluLsZ`
+  - **Folder Arsip Tutup Buku**: `1C323X6j2WA8nwxsmRxHDmn6jh7uzDppq`
+
 ## Arsitektur Kode (`src/`)
 
 - `config.js`: Pembacaan dinamis sheet tersembunyi `_Config` dan resolusi kolom berbasis nama header (bukan huruf kolom).
@@ -25,15 +34,17 @@ Template pembukuan berpasangan (debit–kredit) untuk satu entitas (PT atau Yaya
    ```bash
    npx clasp login
    ```
-   *(Pastikan Google Apps Script API diaktifkan di `https://script.google.com/home/usersettings`.)*
-3. Catat **Script ID** dari masing-masing spreadsheet (*Extensions → Apps Script → Project Settings → Script ID*), lalu masukkan ke `scripts-registry.json`.
-4. **Selalu deploy ke file uji lebih dulu**, verifikasi berjalan baik, baru deploy ke template utama & file entitas:
+   *(Aktifkan Google Apps Script API di `https://script.google.com/home/usersettings`.)*
+3. Buat/buka bound script masing-masing spreadsheet (*Extensions → Apps Script → Project Settings → Script ID*), lalu masukkan Script ID ke `scripts-registry.json`:
+   - `uji-managemen-keuangan` (`env: "test"`)
+   - `template-managemen-keuangan` (`env: "prod"`)
+4. **Selalu deploy ke file uji lebih dulu**, uji di file uji, baru deploy ke template utama & file entitas:
    ```bash
    npm run deploy:test
    npm run deploy:prod
    # atau semua sekaligus (otomatis mendahulukan target test):
    npm run deploy:all
    ```
-5. Setelah pertama kali push ke spreadsheet baru, buka spreadsheet → refresh → klik menu **Managemen Keuangan**:
-   - **Setup Awal Google Form** (membuat dan menautkan 2 Google Form ke spreadsheet)
+5. Setelah pertama kali push ke spreadsheet, buka spreadsheet → refresh → buka menu **Managemen Keuangan**:
+   - **Setup Awal Google Form** (membuat & menautkan Form *Daftar Rekening* dan Form *Log Rekening Koran*, memproteksi tab respons mentah sebagai arsip, dan menyimpan URL form di `_Config`)
    - **Pasang/Perbarui Trigger** (memasang trigger installable `onEdit`, `onChange`, `onFormSubmit` atas nama pemilik)

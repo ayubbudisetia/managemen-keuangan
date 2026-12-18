@@ -158,11 +158,10 @@ function setupGoogleForms() {
     const rekChoices = [];
     if (rekLast >= 2) {
       const map = getHeaderMap(rekSheet);
-      const idCol = getColIndex(rekSheet, 'DAFTAR_REKENING', 'ID_REKENING', cfg, map);
       const nmCol = getColIndex(rekSheet, 'DAFTAR_REKENING', 'NAMA_BANK', cfg, map);
       const rows = rekSheet.getRange(2, 1, rekLast - 1, rekSheet.getLastColumn()).getDisplayValues();
       for (const r of rows) {
-        if (r[idCol - 1]) rekChoices.push(r[idCol - 1] + ' - ' + r[nmCol - 1]);
+        if (r[nmCol - 1]) rekChoices.push(r[nmCol - 1]);
       }
     }
     if (rekChoices.length > 0) {
