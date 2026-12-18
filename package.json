@@ -1,0 +1,15 @@
+{
+  "name": "managemen-keuangan",
+  "version": "1.0.0",
+  "description": "Template pembukuan umum berpasangan Google Sheets & Apps Script (clasp) untuk satu entitas (PT/Yayasan)",
+  "private": true,
+  "scripts": {
+    "deploy:test": "node scripts/deploy.mjs --env=test",
+    "deploy:prod": "node scripts/deploy.mjs --env=prod",
+    "deploy:all": "node scripts/deploy.mjs --all",
+    "status": "node scripts/deploy.mjs --status"
+  },
+  "devDependencies": {
+    "@google/clasp": "^2.4.2"
+  }
+}

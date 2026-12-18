@@ -1,0 +1,19 @@
+{
+  "templateVersion": "1.0.0",
+  "targets": [
+    {
+      "name": "uji-managemen-keuangan",
+      "env": "test",
+      "spreadsheetId": "AKAN_DIISI_SAAT_FILE_UJI_DIBUAT",
+      "scriptId": "ISI_SCRIPT_ID_BOUND_FILE_UJI",
+      "notes": "File uji dengan 7 transaksi contoh; selalu deploy ke target ini lebih dulu."
+    },
+    {
+      "name": "template-managemen-keuangan",
+      "env": "prod",
+      "spreadsheetId": "16kR20RSdlQcJFU-a3G9EOGbXJg7ul6r3eF4NRFXoczw",
+      "scriptId": "ISI_SCRIPT_ID_BOUND_FILE_UTAMA",
+      "notes": "Template utama Managemen Keuangan."
+    }
+  ]
+}
