@@ -35,16 +35,14 @@ Template pembukuan berpasangan (debit–kredit) untuk satu entitas (PT atau Yaya
    npx clasp login
    ```
    *(Aktifkan Google Apps Script API di `https://script.google.com/home/usersettings`.)*
-3. Buat/buka bound script masing-masing spreadsheet (*Extensions → Apps Script → Project Settings → Script ID*), lalu masukkan Script ID ke `scripts-registry.json`:
-   - `uji-managemen-keuangan` (`env: "test"`)
-   - `template-managemen-keuangan` (`env: "prod"`)
-4. **Selalu deploy ke file uji lebih dulu**, uji di file uji, baru deploy ke template utama & file entitas:
+3. Jalankan deploy ke file uji terlebih dulu, lalu ke template utama (script otomatis membuat bound Apps Script baru dan menyimpan Script ID ke `scripts-registry.json` bila belum ada):
    ```bash
    npm run deploy:test
    npm run deploy:prod
    # atau semua sekaligus (otomatis mendahulukan target test):
    npm run deploy:all
    ```
+4. Jika sudah memiliki bound script sebelumnya, isi `scriptId` masing-masing di `scripts-registry.json` (*Extensions → Apps Script → Project Settings → Script ID*) sebelum menjalankan `npm run deploy:all`.
 5. Setelah pertama kali push ke spreadsheet, buka spreadsheet → refresh → buka menu **Managemen Keuangan**:
    - **Setup Awal Google Form** (membuat & menautkan Form *Daftar Rekening* dan Form *Log Rekening Koran*, memproteksi tab respons mentah sebagai arsip, dan menyimpan URL form di `_Config`)
    - **Pasang/Perbarui Trigger** (memasang trigger installable `onEdit`, `onChange`, `onFormSubmit` atas nama pemilik)
